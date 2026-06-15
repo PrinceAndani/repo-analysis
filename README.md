@@ -1,77 +1,35 @@
-# React + TypeScript + Vite
+## Contributor: Prince | Roll No: <YourRollNo>
 
-# Harshith - Repository Analysis
+### Repository Analysis
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Framework Versions (from package.json)**
+- React: ^19.2.6
+- Vite: ^8.0.12
+- TypeScript: ~6.0.2
+- ESLint: ^10.3.0
+- React Compiler: babel-plugin-react-compiler ^1.0.0
 
-Currently, two official plugins are available:
+**CI/CD Workflow Analysis (.github/workflows/ci-cd.yml)**
+- Workflow name: My Simple CI-CD Pipeline
+- Triggers on: push to main, pull_request targeting main
+- Job `test-and-deploy` runs: lint → test → build → deploy
+- This job acts as a merge gate — PRs cannot merge into main until this job passes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Git Concepts
 
-## React Compiler
+**Fork vs Clone**
+Fork = server-side copy under your GitHub account.
+Clone = pulling that copy down to your local machine.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+**Branching**
+`git checkout -b branchname` creates and switches to a new isolated branch.
 
-Note: This will impact Vite dev & build performances.
+**Staging & Committing**
+`git add .` stages changes. `git commit -m "message"` saves a local snapshot.
 
-## Expanding the ESLint configuration
+**Pushing**
+`git push origin branchname` sends your branch to GitHub.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Pull Request**
+A PR is a formal request to merge your branch into another branch (usually main).
+It triggers CI checks and allows review before merging.
